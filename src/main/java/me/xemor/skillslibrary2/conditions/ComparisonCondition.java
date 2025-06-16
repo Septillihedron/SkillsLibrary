@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.SchemaType;
 import me.xemor.configurationdata.deserializers.text.TextDeserializer;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
@@ -28,6 +29,15 @@ public abstract class ComparisonCondition extends Condition {
     }
 
     @JsonDeserialize(using = Comparison.ComparisonDeserializer.class)
+    @SchemaType(value = "enum",
+        enumValues = {
+            "=", "==", "EQUAL",
+            "<", "LESS",
+            ">", "GREATER",
+            "<=", "LESSEQUAL",
+            ">=", "GREATEREQUAL",
+        }
+    )
     public enum Comparison {
         EQUAL, LESS, GREATER, GREATEREQUAL, LESSEQUAL;
 

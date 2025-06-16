@@ -27,11 +27,15 @@ dependencies {
     compileOnly("com.fasterxml.jackson.core:jackson-core:2.18.3")
     compileOnly("com.fasterxml.jackson.core:jackson-databind:2.18.3")
     compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.7.0")
+    implementation("com.google.guava:guava:33.4.8-jre")
     shadow("net.kyori:adventure-platform-bukkit:4.3.3-SNAPSHOT")
     shadow("net.kyori:adventure-text-minimessage:4.17.0")
-    shadow("me.xemor:configurationdata:4.4.0")
+    shadow("me.xemor:configurationdata:4.5.0")
     shadow("space.arim.morepaperlib:morepaperlib:0.4.3")
     shadow("me.xemor:foliahacks:1.7.4")
+    if (project.hasProperty("document")) { // add -Pdocument
+        annotationProcessor("me.sepdron:AutoDocProcessor:1.3")
+    }
 }
 
 java {
@@ -88,5 +92,46 @@ tasks.processResources {
     inputs.property("version", rootProject.version)
     filesMatching("plugin.yml") {
         expand("version" to rootProject.version)
+    }
+}
+
+tasks.register<Copy>("copyGeneratedResources") {
+    dependsOn(tasks.named("compileJava"))
+    from(layout.buildDirectory.dir("classes/java/main/me/sepdron/autodoc"))
+    into(layout.buildDirectory.dir("resources/main/docs"))
+}
+
+tasks.named<ProcessResources>("processResources") {
+    dependsOn("copyGeneratedResources")
+}
+
+if (project.hasProperty("document")) {
+    val docFolders = System.getenv("DocFolders")
+        ?.split(";")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        ?: throw GradleException("Environment variable 'DocFolders' is not set or empty")
+
+    val copyDocsTasks = docFolders.mapIndexed { index, folder ->
+        tasks.register<Copy>("copyDocsTo${index}") {
+
+            dependsOn("compileJava")
+
+            from("build/classes/java/main/me/sepdron/autodoc") {
+                include("**/*.yaoossa")
+                rename { fileName -> "${project.name}.$fileName" }
+            }
+
+            into(folder)
+        }
+    }
+
+    // Make one task that depends on all of them
+    val copyDocsAll by tasks.registering {
+        dependsOn(copyDocsTasks)
+    }
+
+    tasks.named("build") {
+        finalizedBy(copyDocsAll)
     }
 }

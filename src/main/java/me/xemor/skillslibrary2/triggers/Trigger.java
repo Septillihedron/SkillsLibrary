@@ -37,7 +37,6 @@ public class Trigger {
         registerTrigger("EXITVEHICLE", TriggerData.class);
         registerTrigger("PLAYERJOIN", TriggerData.class);
         registerTrigger("PLAYERQUIT", TriggerData.class);
-        registerTrigger("COMBAT", TriggerData.class);
         registerTrigger("PROJECTILECOMBAT", ProjectileData.class);
         registerTrigger("TAME", TriggerData.class);
         registerTrigger("INTERACT", InteractData.class);

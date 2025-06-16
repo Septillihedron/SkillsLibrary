@@ -3,9 +3,11 @@ package me.xemor.skillslibrary2.conditions;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import me.xemor.configurationdata.SchemaType;
 import me.xemor.configurationdata.deserializers.text.TextDeserializer;
 
 @JsonDeserialize(using = ConditionId.IdDeserializer.class)
+@SchemaType("#null")
 public class ConditionId {
 
     private int id;

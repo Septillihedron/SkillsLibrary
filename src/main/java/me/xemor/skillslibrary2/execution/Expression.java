@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import me.xemor.configurationdata.SchemaType;
 import me.xemor.configurationdata.deserializers.text.TextDeserializer;
 import org.bukkit.entity.Entity;
 import org.bukkit.persistence.PersistentDataHolder;
@@ -19,6 +20,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 @JsonDeserialize(using = Expression.ExpressionDeserializer.class)
+@SchemaType("string")
 public class Expression {
 
     private Double cachedResult = null;
