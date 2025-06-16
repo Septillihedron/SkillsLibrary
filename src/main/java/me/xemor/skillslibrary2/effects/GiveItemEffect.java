@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -12,6 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 
+@JsonTypeName("GIVEITEM")
 public class GiveItemEffect extends Effect implements EntityEffect, TargetEffect {
 
     @CompulsoryJsonProperty

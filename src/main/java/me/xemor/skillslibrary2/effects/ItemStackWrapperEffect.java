@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -11,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
+@JsonTypeName("ITEMSTACK")
 public class ItemStackWrapperEffect extends WrapperEffect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

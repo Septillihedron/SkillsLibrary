@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -14,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("ITEMWRAPPER")
 public class ItemWrapperCondition extends WrapperCondition implements ComplexEntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault

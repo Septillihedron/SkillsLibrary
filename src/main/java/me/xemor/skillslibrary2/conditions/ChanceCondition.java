@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
@@ -8,6 +9,7 @@ import org.bukkit.entity.Entity;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 
+@JsonTypeName("CHANCE")
 public class ChanceCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault

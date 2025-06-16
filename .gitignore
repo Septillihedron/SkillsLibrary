@@ -3,3 +3,6 @@
 /build
 /gradle
 /out
+/.gradle
+/.idea
+/build

@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
@@ -10,6 +11,7 @@ import java.util.HashMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("COOLDOWN")
 public class CooldownCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault

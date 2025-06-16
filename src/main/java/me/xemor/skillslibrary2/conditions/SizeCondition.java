@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.RangeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -10,6 +11,7 @@ import org.bukkit.entity.Slime;
 
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("SIZE")
 public class SizeCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault

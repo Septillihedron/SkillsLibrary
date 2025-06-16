@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -10,6 +11,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
+@JsonTypeName("RANDOMTELEPORT")
 public class RandomTeleportEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

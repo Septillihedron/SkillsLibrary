@@ -14,41 +14,41 @@ public class Conditions {
     private static int counter;
 
     static {
-        register("HEALTH", HealthCondition.class);
-        register("HOTBARSLOT", HotbarSlotCondition.class);
+        register("BIOME", BiomeCondition.class);
+        register("BLOCK", BlockCondition.class);
         register("CHANCE", ChanceCondition.class);
         register("COOLDOWN", CooldownCondition.class);
+        register("DISTANCE", DistanceCondition.class);
         register("ENTITY", EntityWhitelistCondition.class);
-        register("SIZE", SizeCondition.class);
-        register("NOT", NOTCondition.class);
-        register("SNEAK", SneakCondition.class);
-        register("TIME", TimeCondition.class);
-        register("ONGROUND", OnGroundCondition.class);
-        register("GLIDING", GlidingCondition.class);
-        register("BIOME", BiomeCondition.class);
-        register("METADATA", MetadataCondition.class);
-        register("NPC", NPCCondition.class);
-        register("WEATHER", WeatherCondition.class);
-        register("INBLOCK", InBlockCondition.class);
-        register("WORLD", WorldCondition.class);
-        register("TAMED", TamedCondition.class);
         register("FLY", FlyingCondition.class);
         register("FLYING", FlyingCondition.class);
+        register("GLIDING", GlidingCondition.class);
+        register("HEALTH", HealthCondition.class);
         register("HEIGHT", HeightCondition.class);
-        register("BLOCK", BlockCondition.class);
+        register("HOTBARSLOT", HotbarSlotCondition.class);
+        register("INBLOCK", InBlockCondition.class);
         register("ITEM", ItemCondition.class);
-        register("OR", ORCondition.class);
-        register("VISIBILITY", VisibilityCondition.class);
-        register("LIGHT", LightCondition.class);
-        register("TEMPERATURE", TemperatureCondition.class);
-        register("SHIELDED", ShieldedCondition.class);
         register("ITEMWRAPPER", ItemWrapperCondition.class);
-        register("DISTANCE", DistanceCondition.class);
-        register("SWIMMING", SwimmingCondition.class);
-        register("SPEED", SpeedCondition.class);
-        register("SHOOTER", ShooterCondition.class);
-        register("SPRINTING", SprintingCondition.class);
+        register("LIGHT", LightCondition.class);
+        register("METADATA", MetadataCondition.class);
+        register("NOT", NOTCondition.class);
+        register("NPC", NPCCondition.class);
+        register("ONGROUND", OnGroundCondition.class);
+        register("OR", ORCondition.class);
         register("POTIONEFFECT", PotionEffectCondition.class);
+        register("SHIELDED", ShieldedCondition.class);
+        register("SHOOTER", ShooterCondition.class);
+        register("SIZE", SizeCondition.class);
+        register("SNEAK", SneakCondition.class);
+        register("SPEED", SpeedCondition.class);
+        register("SPRINTING", SprintingCondition.class);
+        register("SWIMMING", SwimmingCondition.class);
+        register("TAMED", TamedCondition.class);
+        register("TEMPERATURE", TemperatureCondition.class);
+        register("TIME", TimeCondition.class);
+        register("VISIBILITY", VisibilityCondition.class);
+        register("WEATHER", WeatherCondition.class);
+        register("WORLD", WorldCondition.class);
     }
 
     public static void register(String name, Class<? extends Condition> triggerDataClass) {

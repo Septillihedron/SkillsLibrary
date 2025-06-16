@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
+@JsonTypeName("NEAREST")
 public class NearestEffect extends WrapperEffect implements EntityEffect, TargetEffect, ComplexLocationEffect {
 
     @JsonPropertyWithDefault

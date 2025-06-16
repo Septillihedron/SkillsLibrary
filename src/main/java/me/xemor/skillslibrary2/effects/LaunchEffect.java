@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.entity.EntityData;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -11,6 +12,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
+@JsonTypeName("LAUNCH")
 public class LaunchEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

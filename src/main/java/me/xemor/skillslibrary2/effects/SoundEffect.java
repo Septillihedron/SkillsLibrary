@@ -1,11 +1,13 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.SoundData;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 
+@JsonTypeName("SOUND")
 public class SoundEffect extends Effect implements EntityEffect, TargetEffect, ComplexLocationEffect {
 
     @JsonPropertyWithDefault

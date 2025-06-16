@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.particles.ParticleData;
 import me.xemor.skillslibrary2.execution.Execution;
@@ -7,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 
+@JsonTypeName("PARTICLE")
 public class ParticleEffect extends Effect implements EntityEffect, TargetEffect, LocationEffect {
 
     @CompulsoryJsonProperty

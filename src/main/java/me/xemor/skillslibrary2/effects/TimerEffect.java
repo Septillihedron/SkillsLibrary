@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.Duration;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -15,6 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /*
     This class was originally written by Creeves
  */
+@JsonTypeName("TIMER")
 public class TimerEffect extends WrapperEffect implements EntityEffect, TargetEffect, ComplexLocationEffect, ItemStackEffect {
 
     @JsonPropertyWithDefault

@@ -1,11 +1,13 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 
+@JsonTypeName({"SMITE", "LIGHTLING"})
 public class LightningEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

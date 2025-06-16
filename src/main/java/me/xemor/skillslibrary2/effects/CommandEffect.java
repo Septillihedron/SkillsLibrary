@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.ExpressiveMessage;
@@ -10,6 +11,7 @@ import org.bukkit.entity.Player;
 import java.util.Collections;
 import java.util.List;
 
+@JsonTypeName("COMMAND")
 public class CommandEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

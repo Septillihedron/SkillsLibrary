@@ -1,9 +1,11 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 
+@JsonTypeName("REMOVEENTITY")
 public class RemoveEntityEffect extends Effect implements EntityEffect, TargetEffect {
 
     @Override

@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
@@ -17,6 +18,7 @@ import org.bukkit.inventory.PlayerInventory;
 
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("ITEM")
 public class ItemCondition extends Condition implements EntityCondition, TargetCondition, ItemStackCondition {
 
     @JsonPropertyWithDefault

@@ -2,6 +2,7 @@ package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.NamespacedKey;
@@ -11,6 +12,7 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("METADATA")
 public class MetadataCondition extends ComparisonCondition implements EntityCondition, TargetCondition {
 
     private NamespacedKey variable;

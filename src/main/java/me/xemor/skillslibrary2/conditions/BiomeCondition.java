@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.SetData;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -10,6 +11,7 @@ import org.bukkit.entity.Entity;
 
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeName("BIOME")
 public class BiomeCondition extends Condition implements EntityCondition, LocationCondition, TargetCondition {
 
     @JsonPropertyWithDefault

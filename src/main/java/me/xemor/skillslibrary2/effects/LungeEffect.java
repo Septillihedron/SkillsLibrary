@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.Mode;
 import me.xemor.skillslibrary2.SkillsLibrary;
@@ -13,6 +14,7 @@ import org.bukkit.util.Vector;
 
 import java.util.Map;
 
+@JsonTypeName("LUNGE")
 public class LungeEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault

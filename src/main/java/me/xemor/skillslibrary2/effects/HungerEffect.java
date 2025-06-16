@@ -1,10 +1,12 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.HumanEntity;
 
+@JsonTypeName("HUNGER")
 public class HungerEffect extends ModifyEffect implements EntityEffect, TargetEffect {
 
 	@Override
