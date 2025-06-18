@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.entity.EntityData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
@@ -12,12 +14,14 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("LAUNCH")
+@JsonTypeData(value = "LAUNCH", description = "Launches an entity. \nMode `OTHER`: Launched in the direction of the target entity. \nMode `SELF`: Launched in the direction the user is facing")
 public class LaunchEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The entity to launch")
     private EntityData entity = new EntityData().setType(EntityType.FIREBALL);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The speed to launch at")
     private Expression velocity = new Expression(1.0);
 
     @Override

@@ -1,19 +1,23 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("REPULSE")
+@JsonTypeData(value = "REPULSE", description = "Repulse the target entity")
 public class RepulseEffect extends Effect implements TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The speed to repulse the target entity. Positive value means away from the user. Negative value means into the user")
     private double velocity = 1.0;
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("Whether to add velocity or set it")
     private boolean add = false;
 
     @Override

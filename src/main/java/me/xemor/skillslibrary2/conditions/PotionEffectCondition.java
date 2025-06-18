@@ -1,9 +1,11 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.RangeData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.entity.Entity;
@@ -13,14 +15,17 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("POTIONEFFECT")
+@JsonTypeData(value = "POTIONEFFECT", description = "Checks whether the user or target entity has the potion effect")
 public class PotionEffectCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The range of potion potency to check against")
     private RangeData potency = new RangeData();
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The range of potion duration to check against (in seconds)")
     private RangeData duration = new RangeData();
     @CompulsoryJsonProperty
+    @JsonPropertyDescription("The type of potion to check. If not specified, it will check for any type of potion")
     private PotionEffectType effect = null;
 
     @Override

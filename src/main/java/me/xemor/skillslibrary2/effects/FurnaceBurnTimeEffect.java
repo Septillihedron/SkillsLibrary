@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -8,7 +9,7 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.Furnace;
 import org.bukkit.entity.Entity;
 
-@JsonTypeName("FURNACEBURNTIME")
+@JsonTypeData(value = "FURNACEBURNTIME", description = "Modifies a furnace's burn time")
 public class FurnaceBurnTimeEffect extends ModifyEffect implements LocationEffect {
 
     @Override

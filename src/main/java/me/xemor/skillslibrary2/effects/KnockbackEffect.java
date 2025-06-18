@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
@@ -10,12 +12,14 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("KNOCKBACK")
+@JsonTypeData(value = "KNOCKBACK", description = "Applies a velocity to the target entity in the direction that the user is looking as the direction")
 public class KnockbackEffect extends Effect implements TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The number to multiply the velocity by or set the velocity to. See `overwriteCurrentVelocity`")
     private Expression multiplier = new Expression(1.0);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("If true, sets the velocity. If false, multiplies original velocity")
     private boolean overwriteCurrentVelocity = true;
 
     @Override

@@ -2,8 +2,10 @@ package me.xemor.skillslibrary2.triggers;
 
 import me.xemor.configurationdata.Duration;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 
+@JsonTypeData(value = "LOOP", description = "Triggers periodically every couple of ticks")
 public class LoopData extends TriggerData {
 
     @JsonPropertyWithDefault

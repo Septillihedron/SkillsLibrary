@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.RangeData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.attribute.Attribute;
@@ -11,10 +13,11 @@ import org.bukkit.entity.LivingEntity;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("HEALTH")
+@JsonTypeData(value = "HEALTH", description = "Checks if the hp percentage of the user or target entity is in the range")
 public class HealthCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The health percentage range to check againts")
     private RangeData healthPercentage = new RangeData();
 
     @Override

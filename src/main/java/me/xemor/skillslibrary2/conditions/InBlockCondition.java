@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.SetData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Material;
@@ -10,10 +12,11 @@ import org.bukkit.entity.Entity;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("INBLOCK")
+@JsonTypeData(value = "INBLOCK", description = "Checks if the user or target entity is in one of the listed blocks")
 public class InBlockCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The list of blocks")
     private SetData<Material> blocks = new SetData<>();
 
     @Override

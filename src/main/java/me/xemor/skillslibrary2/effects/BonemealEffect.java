@@ -1,18 +1,21 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.SetData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
 
-@JsonTypeName("BONEMEAL")
+@JsonTypeData(value = "BONEMEAL", description = "Applies bonemeal to the location or location of the user or target entity")
 public class BonemealEffect extends Effect implements EntityEffect, LocationEffect, TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The list of faces to apply bonemeal from")
     private SetData<BlockFace> blockFaces = new SetData<>();
 
     @Override

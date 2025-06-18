@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.RangeData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -10,10 +12,11 @@ import org.bukkit.entity.Entity;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("DISTANCE")
+@JsonTypeData(value = "DISTANCE", description = "Checks if the distance between the user and target entity is in the range")
 public class DistanceCondition extends Condition implements TargetCondition, LocationCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The distance range in blocks")
     private RangeData distance = new RangeData();
 
     @Override

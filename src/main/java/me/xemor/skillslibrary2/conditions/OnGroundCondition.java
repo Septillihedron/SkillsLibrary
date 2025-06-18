@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -13,11 +15,12 @@ import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("ONGROUND")
+@JsonTypeData(value = "ONGROUND", description = "Checks if the user or target entity is on the ground")
 public class OnGroundCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
     @JsonAlias("isGrounded")
+    @JsonPropertyDescription("If true, checks if the entity is on the ground. If false, it checks the opposite")
     private boolean grounded = true;
 
     @Override

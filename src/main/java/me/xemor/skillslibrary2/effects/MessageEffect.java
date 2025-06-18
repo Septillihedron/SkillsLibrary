@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.ExpressiveMessage;
@@ -16,10 +18,11 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@JsonTypeName("MESSAGE")
+@JsonTypeData(value = "MESSAGE", description = "Sends a chat message to the user or target player")
 public class MessageEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The message to send")
     private ExpressiveMessage message = new ExpressiveMessage();
 
     @Override

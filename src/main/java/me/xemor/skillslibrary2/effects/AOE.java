@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
 import org.bukkit.Location;
@@ -9,10 +11,11 @@ import org.bukkit.entity.Entity;
 
 import java.util.Collection;
 
-@JsonTypeName("AOE")
+@JsonTypeData(value = "AOE", description = "Acts like a trigger. \nTriggers for every entity in the range. \nThe target entity will be set to the entity this trigger triggers for")
 public class AOE extends WrapperEffect implements EntityEffect, TargetEffect, ComplexLocationEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("Half the side length of the box")
     private Expression radius = new Expression(5);
 
     @Override

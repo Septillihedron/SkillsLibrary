@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,14 +8,18 @@ import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.SchemaType;
 import me.xemor.configurationdata.deserializers.text.TextDeserializer;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
 
+@JsonTypeData(value = "COMPARISON", description = "Compares a variable")
 public abstract class ComparisonCondition extends Condition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The comparison to use")
     private Comparison comparison = Comparison.EQUAL;
     @CompulsoryJsonProperty
+    @JsonPropertyDescription("The value to compare against")
     private Expression value = null;
 
     public boolean checkComparison(Execution execution, double inputValue) {

@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.ConfigurationSection;
@@ -9,7 +11,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Phantom;
 import org.bukkit.entity.Slime;
 
-@JsonTypeName("RESIZE")
+@JsonTypeData(value = "RESIZE", description = "Resizes the user or target entity (for slimes, magma cubes, and phantoms)")
 public class ResizeEffect extends ModifyEffect implements EntityEffect, TargetEffect {
 
     /**
@@ -18,6 +20,7 @@ public class ResizeEffect extends ModifyEffect implements EntityEffect, TargetEf
      * Hence, the retainHealth attribute setting it back.
      */
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("For slimes and magma cubes. If true, make the entity retain the previous health, if more than the new max health, it sets it to the new max health")
     private boolean retainHealth = true;
 
     @Override

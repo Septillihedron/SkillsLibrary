@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.World;
@@ -13,12 +15,14 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 
-@JsonTypeName("GIVEITEM")
+@JsonTypeData(value = "GIVEITEM", description = "Gives the user or target entity an item")
 public class GiveItemEffect extends Effect implements EntityEffect, TargetEffect {
 
     @CompulsoryJsonProperty
+    @JsonPropertyDescription("The item to give")
     private ItemStack item;
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("If true, drops the items that did not fit into the inventory")
     private boolean dropIfFull = true;
 
     @Override

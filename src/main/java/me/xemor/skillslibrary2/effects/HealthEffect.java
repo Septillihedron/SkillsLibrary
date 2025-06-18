@@ -1,13 +1,14 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 
-@JsonTypeName("HEALTH")
+@JsonTypeData(value = "HEALTH", description = "Modifies the health of the user or target entity. Also rounds down to the nearest hitpoint/half a heart")
 public class HealthEffect extends ModifyEffect implements EntityEffect, TargetEffect {
 
 	@Override

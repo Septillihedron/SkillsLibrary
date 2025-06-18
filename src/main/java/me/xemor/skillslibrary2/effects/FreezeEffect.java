@@ -1,12 +1,13 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 
-@JsonTypeName("FREEZE")
+@JsonTypeData(value = "FREEZE", description = "Modifies the user or target entity freezing ticks (ie. powdered snow effect)")
 public class FreezeEffect extends ModifyEffect implements EntityEffect, TargetEffect {
 
     @Override

@@ -1,11 +1,13 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.ItemComparisonData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Material;
@@ -18,13 +20,15 @@ import org.bukkit.inventory.PlayerInventory;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("ITEM")
+@JsonTypeData(value = "ITEM", description = "Checks the item or the item in the declared slot against the declared item")
 public class ItemCondition extends Condition implements EntityCondition, TargetCondition, ItemStackCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The slot to check")
     private InventorySlot slot = new InventorySlot(EquipmentSlot.HAND);
     @CompulsoryJsonProperty
     @JsonAlias("item")
+    @JsonPropertyDescription("The item to check against")
     private ItemComparisonData itemComparison;
 
     @Override

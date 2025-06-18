@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -11,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.Collections;
 
-@JsonTypeName("SCRAMBLEINVENTORY")
+@JsonTypeData(value = "SCRAMBLEINVENTORY", description = "Scrambles the inventory of the user or target entity")
 public class ScrambleInventoryEffect extends Effect implements EntityEffect, TargetEffect {
 
     @Override

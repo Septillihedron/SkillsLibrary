@@ -1,9 +1,11 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.Duration;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -16,16 +18,19 @@ import java.util.concurrent.atomic.AtomicInteger;
 /*
     This class was originally written by Creeves
  */
-@JsonTypeName("TIMER")
+@JsonTypeData(value = "TIMER", description = "Acts like a trigger. \nTriggers for a number of times with a period and initial delay. \nTarget items will be forwarded")
 public class TimerEffect extends WrapperEffect implements EntityEffect, TargetEffect, ComplexLocationEffect, ItemStackEffect {
 
     @JsonPropertyWithDefault
     @JsonAlias("delay")
+    @JsonPropertyDescription("The initial delay in seconds (1 is 20 ticks)")
     private Duration ticksDelay = new Duration(1.0);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The delay between triggers in seconds (1 is 20 ticks)")
     private Duration period = new Duration(1.0);
     @JsonPropertyWithDefault
     @JsonAlias("numberOfRepeats")
+    @JsonPropertyDescription("The number of times this trigger will trigger")
     private int repeats = 1;
 
     @Override

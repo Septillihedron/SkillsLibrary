@@ -1,26 +1,32 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.entity.EntityData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.Expression;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("ARROW")
+@JsonTypeData(value = "ARROW", description = "Shoot an arrow to the location of the target entity")
 public class ArrowEffect extends Effect implements TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("Used to determine the time that it takes to hit by (pythagoras distance)/velocity")
     private Expression velocity = new Expression(1.0);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("If projectile entity is an arrow, the damage that the arrow will do")
     private Expression damage = new Expression(4);
     @JsonPropertyWithDefault
     @JsonAlias("entity")
+    @JsonPropertyDescription("The entity launch")
     private EntityData entityData = new EntityData().setType(EntityType.ARROW);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The amount of ticks the projectile will be on fire")
     private Expression fireTicks = new Expression(0);
     private static final double log099 = Math.log(0.99);
 

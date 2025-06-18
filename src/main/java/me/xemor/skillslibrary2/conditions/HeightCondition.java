@@ -1,18 +1,21 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.RangeData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.entity.Entity;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("HEIGHT")
+@JsonTypeData(value = "HEIGHT", description = "Checks if the user or target entity y coordinate is in the range")
 public class HeightCondition extends Condition implements EntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The range in blocks")
     private RangeData height = new RangeData();
 
     @Override

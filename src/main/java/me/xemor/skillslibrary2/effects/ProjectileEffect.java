@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.entity.EntityData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -12,12 +14,14 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("PROJECTILE")
+@JsonTypeData(value = "PROJECTILE", description = "Shoots an entity from the user. \nMode `SELF`: Shoots in the direction that the user is looking. \nMode `OTHER`: Shoots at the target entity. \nMode `LOCATION`: Shoots at the location")
 public class ProjectileEffect extends Effect implements EntityEffect, TargetEffect, ComplexLocationEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The entity to shoot")
     private EntityData projectile = new EntityData().setType(EntityType.SNOWBALL);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The shooting velocity")
     private double velocity = 1.0;
 
     @Override

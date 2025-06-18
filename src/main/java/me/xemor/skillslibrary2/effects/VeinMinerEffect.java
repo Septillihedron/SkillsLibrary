@@ -1,10 +1,12 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.Duration;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.comparison.SetData;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -16,17 +18,21 @@ import org.bukkit.entity.Entity;
 
 import java.util.EnumSet;
 
-@JsonTypeName("VEINMINER")
+@JsonTypeData(value = "VEINMINER", description = "Breaks surrounding blocks around a location recursively")
 public class VeinMinerEffect extends Effect implements ComplexLocationEffect {
 
     @JsonPropertyWithDefault
     @JsonAlias("types")
+    @JsonPropertyDescription("The list of types that can be broken")
     private SetData<Material> materials = new SetData<>();
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The delay between each break in seconds (1 is 20 ticks)")
     private Duration delay = new Duration(0.05D);
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The max recursion depth ie. the radius from the start")
     private int limit = 10; // The maximum number of iterations outwards from the centre NOT the number of blocks broken
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("If true, the vein will break all types in the list instead of only breaking the same type of block as the one in original location")
     private boolean allowMultiTypeVein = false;
 
     private final static EnumSet<BlockFace> faces = EnumSet.complementOf(

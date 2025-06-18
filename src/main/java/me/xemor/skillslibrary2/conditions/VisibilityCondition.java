@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -12,11 +14,12 @@ import org.bukkit.util.RayTraceResult;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("VISIBILITY")
+@JsonTypeData(value = "VISIBILITY", description = "Checks if the user has a direct line of sight to the target entity")
 public class VisibilityCondition extends Condition implements TargetCondition {
 
     @JsonPropertyWithDefault
     @JsonAlias("distance")
+    @JsonPropertyDescription("The maximum distance to the target entity")
     private double maxDistance = 16;
 
     @Override

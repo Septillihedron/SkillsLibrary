@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.execution.ExpressiveMessage;
 import org.bukkit.Bukkit;
@@ -11,12 +13,14 @@ import org.bukkit.entity.Player;
 import java.util.Collections;
 import java.util.List;
 
-@JsonTypeName("COMMAND")
+@JsonTypeData(value = "COMMAND", description = "Excecutes a list of commands")
 public class CommandEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The executor that will execute the command")
     private Executor executor = Executor.CONSOLE;
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The list of commands to execute")
     private List<ExpressiveMessage> commands = Collections.emptyList();
 
     @Override

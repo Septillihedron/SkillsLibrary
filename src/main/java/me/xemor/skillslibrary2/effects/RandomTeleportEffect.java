@@ -1,7 +1,9 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -11,12 +13,14 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-@JsonTypeName("RANDOMTELEPORT")
+@JsonTypeData(value = "RANDOMTELEPORT", description = "Teleports the user or target entity a random distance")
 public class RandomTeleportEffect extends Effect implements EntityEffect, TargetEffect {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The maximum distance")
     private double maxDistance = 10;
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The minimum distance")
     private double minDistance = 5;
 
     @Override

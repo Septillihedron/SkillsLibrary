@@ -1,8 +1,10 @@
 package me.xemor.skillslibrary2.conditions;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.configuration.ConfigurationSection;
@@ -15,10 +17,11 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("ITEMWRAPPER")
+@JsonTypeData(value = "ITEMWRAPPER", description = "Checks if all inside conditions are true. \nThe item will be set as the item in the specified slot of the user or target entity")
 public class ItemWrapperCondition extends WrapperCondition implements ComplexEntityCondition, TargetCondition {
 
     @JsonPropertyWithDefault
+    @JsonPropertyDescription("The slot for the item")
     private InventorySlot slot = new InventorySlot(EquipmentSlot.HAND);
 
     @Override
