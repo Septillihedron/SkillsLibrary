@@ -1,9 +1,11 @@
 package me.xemor.skillslibrary2.triggers;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.JsonTypeData;
+import me.xemor.configurationdata.SchemaDiscouraged;
 import me.xemor.skillslibrary2.conditions.Condition;
 import me.xemor.skillslibrary2.conditions.ConditionList;
 
@@ -40,6 +42,7 @@ import me.xemor.skillslibrary2.conditions.ConditionList;
 public class TriggerData {
 
     @JsonPropertyWithDefault
+    @SchemaDiscouraged
     private ConditionList conditions = new ConditionList();
     @CompulsoryJsonProperty
     private String type;

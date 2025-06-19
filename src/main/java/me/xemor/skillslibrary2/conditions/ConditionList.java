@@ -2,6 +2,7 @@ package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.Mode;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
@@ -15,6 +16,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+@JsonTypeData(value = "ConditionList", description = "A list of conditions")
 public class ConditionList implements Iterable<Condition> {
 
     @JsonIgnore

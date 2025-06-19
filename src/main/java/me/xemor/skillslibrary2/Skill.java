@@ -1,14 +1,17 @@
 package me.xemor.skillslibrary2;
 
+import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import me.xemor.skillslibrary2.conditions.ConditionList;
 import me.xemor.skillslibrary2.effects.EffectList;
 import me.xemor.skillslibrary2.execution.Execution;
 import me.xemor.skillslibrary2.triggers.TriggerData;
 import org.bukkit.entity.Entity;
 
+@JsonClassDescription("A skill")
 public class Skill {
 
     @JsonIgnore
@@ -18,9 +21,15 @@ public class Skill {
 
     @JsonCreator
     public Skill(
-            @JsonProperty("trigger") TriggerData trigger,
-            @JsonProperty("effects") EffectList effects,
-            @JsonProperty("conditions") ConditionList conditions
+            @JsonProperty("trigger")
+            @JsonPropertyDescription("What triggers this skill")
+            TriggerData trigger,
+            @JsonProperty("effects")
+            @JsonPropertyDescription("The list of effects to run")
+            EffectList effects,
+            @JsonProperty("conditions")
+            @JsonPropertyDescription("The condition that the effects will run")
+            ConditionList conditions
     ) {
         if (conditions != null) trigger.addConditions(conditions); // support either conditions nested in trigger, or not.
         this.trigger = trigger;

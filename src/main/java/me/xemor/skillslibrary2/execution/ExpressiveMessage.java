@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.execution;
 
+import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import net.kyori.adventure.text.Component;
@@ -14,6 +15,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+@JsonClassDescription("Text that can have an expression in it with ${expression}")
 public class ExpressiveMessage {
 
     private final String message;

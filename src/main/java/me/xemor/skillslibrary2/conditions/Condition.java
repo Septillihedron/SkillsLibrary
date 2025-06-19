@@ -1,6 +1,7 @@
 package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.Mode;
@@ -11,10 +12,13 @@ import org.jetbrains.annotations.NotNull;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 public abstract class Condition {
 
+    @JsonPropertyWithDefault
+    @JsonPropertyDescription("The mode of operation")
     private Mode mode = Mode.ALL;
 
     @JsonPropertyWithDefault
     @JsonAlias("else")
+    @JsonPropertyDescription("A list of effects that will run if this condition is false")
     private EffectList otherwise;
 
     public Condition() {}

@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.execution;
 
+import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
@@ -20,7 +21,8 @@ import java.util.Map;
 import java.util.function.Function;
 
 @JsonDeserialize(using = Expression.ExpressionDeserializer.class)
-@SchemaType("string")
+@SchemaType("string | number")
+@JsonClassDescription("A mathematical expression or a number\nself_metadataName will evaluate to that metadata stored in the user\nother_metadataName will evaluate to that metadata stored in the user")
 public class Expression {
 
     private Double cachedResult = null;

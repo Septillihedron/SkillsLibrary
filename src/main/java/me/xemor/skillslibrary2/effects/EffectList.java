@@ -1,7 +1,10 @@
 package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.Mode;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.Location;
@@ -13,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+@JsonClassDescription("A list of effects")
 public class EffectList implements Iterable<Effect> {
 
     private static final EffectList emptyList = new EffectList();

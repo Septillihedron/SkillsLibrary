@@ -1,5 +1,6 @@
 package me.xemor.skillslibrary2.effects;
 
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.skillslibrary2.Mode;
@@ -9,6 +10,8 @@ import org.bukkit.configuration.ConfigurationSection;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 public abstract class Effect {
 
+    @JsonPropertyWithDefault
+    @JsonPropertyDescription("The mode of operation")
     private Mode mode = Mode.ALL;
 
     public Effect() {}
