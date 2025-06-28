@@ -2,7 +2,6 @@ package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;

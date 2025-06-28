@@ -2,7 +2,6 @@ package me.xemor.skillslibrary2.conditions;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.InventorySlot;
 import me.xemor.configurationdata.JsonPropertyWithDefault;

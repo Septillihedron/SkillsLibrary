@@ -1,6 +1,5 @@
 package me.xemor.skillslibrary2.conditions;
 
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;

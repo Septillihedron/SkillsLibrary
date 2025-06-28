@@ -1,6 +1,6 @@
 package me.xemor.skillslibrary2.conditions;
 
-import com.fasterxml.jackson.annotation.JsonTypeName;
+import me.xemor.configurationdata.JsonTypeData;
 import me.xemor.skillslibrary2.SkillsLibrary;
 import me.xemor.skillslibrary2.execution.Execution;
 import org.bukkit.entity.Entity;
@@ -9,7 +9,7 @@ import org.bukkit.event.inventory.InventoryType;
 
 import java.util.concurrent.CompletableFuture;
 
-@JsonTypeName("ININVENTORY")
+@JsonTypeData(value = "ININVENTORY", description = "Checks if the user have their inventory GUI opened")
 public class InInventoryCondition extends Condition implements EntityCondition, TargetCondition {
 
     @Override
