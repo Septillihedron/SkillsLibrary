@@ -2,6 +2,7 @@ package me.xemor.skillslibrary2.effects;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+import me.xemor.configurationdata.CompulsoryJsonProperty;
 import me.xemor.configurationdata.JsonPropertyWithDefault;
 import me.xemor.configurationdata.PotionEffectData;
 import me.xemor.configurationdata.JsonTypeData;
@@ -12,7 +13,7 @@ import org.bukkit.entity.LivingEntity;
 @JsonTypeData(value = "POTION", description = "Applies the potion effect to the user or target entity")
 public class Potion extends Effect implements EntityEffect, TargetEffect {
 
-    @JsonPropertyWithDefault
+    @CompulsoryJsonProperty
     @JsonAlias("potion")
     @JsonPropertyDescription("The potion effect")
     private PotionEffectData potionEffect;
