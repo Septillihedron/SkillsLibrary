@@ -35,6 +35,7 @@ public class Conditions {
         register("NPC", NPCCondition.class);
         register("ONGROUND", OnGroundCondition.class);
         register("OR", ORCondition.class);
+        register("PERMISSION", PermissionCondition.class);
         register("POTIONEFFECT", PotionEffectCondition.class);
         register("SHIELDED", ShieldedCondition.class);
         register("SHOOTER", ShooterCondition.class);
@@ -49,7 +50,6 @@ public class Conditions {
         register("VISIBILITY", VisibilityCondition.class);
         register("WEATHER", WeatherCondition.class);
         register("WORLD", WorldCondition.class);
-        register("PERMISSION", PermissionCondition.class);
     }
 
     public static void register(String name, Class<? extends Condition> triggerDataClass) {
